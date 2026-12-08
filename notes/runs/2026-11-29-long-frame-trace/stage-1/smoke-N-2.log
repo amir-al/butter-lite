@@ -1,7 +1,0 @@
-PASS lock-and-browser
-PASS send-guard
-REPORT browser Chrome/157.0.8103.50, fixture hunt18, phases reload, trace 1, sampler clock
-REPORT extension-build: not judged (no extension)
-HARNESS ERROR: page.evaluate: Target crashed 
-REPORT options-put-back: not judged (no extension)
-SUMMARY smoke-N-2: 0 FAILs, run 82 s, output in the run directory smoke-N-2

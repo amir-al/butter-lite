@@ -1,0 +1,56 @@
+name: Lite CI
+on:
+  push:
+    branches: ['develop/lite-v0.1.0', 'main']
+  pull_request:
+    branches: ['main']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-and-unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/*.test.mjs
+      - run: for file in extension/*.js; do node --check "$file"; done
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    needs: static-and-unit
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.57.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/browser.py --output smoke.json
+      - run: python tests/browser.py --benchmark --output benchmark.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-results
+          path: |
+            smoke.json
+            benchmark.json
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs: [static-and-unit, browser]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/package.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: butter-lite-package
+          path: dist/

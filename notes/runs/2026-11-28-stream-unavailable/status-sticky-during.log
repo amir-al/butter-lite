@@ -1,8 +1,0 @@
-REPORT build 0.1.0-alpha.23
-REPORT t=0.0 states container=ok cv=ok throttle=idle failures={} facts={"scroller":true,"turns":3,"wrappers":1,"containerType":"normal","seenTurns":3,"busy":false,"busyBlocks":0,"stats":{"smootherFrames":0,"published":0},"hidden":"visible"}
-REPORT t=7.1 states container=ok cv=ok throttle=idle failures={} facts={"scroller":true,"turns":4,"wrappers":1,"containerType":"normal","seenTurns":3,"busy":false,"busyBlocks":0,"stats":{"smootherFrames":0,"published":0},"hidden":"visible"}
-REPORT t=8.2 states container=ok cv=ok throttle=idle failures={} facts={"scroller":true,"turns":4,"wrappers":1,"containerType":"normal","seenTurns":4,"busy":false,"busyBlocks":0,"stats":{"smootherFrames":0,"published":0},"hidden":"visible"}
-REPORT t=10.2 states container=ok cv=ok throttle=idle failures={} facts={"scroller":true,"turns":4,"wrappers":1,"containerType":"normal","seenTurns":4,"busy":true,"busyBlocks":1,"stats":{"smootherFrames":0,"published":0},"hidden":"visible"}
-REPORT t=12.2 states container=ok cv=ok throttle=fail failures={"throttle":true} facts={"scroller":true,"turns":4,"wrappers":1,"containerType":"normal","seenTurns":4,"busy":true,"busyBlocks":1,"stats":{"smootherFrames":0,"published":0},"hidden":"visible"}
-REPORT stored failures at the end {"streaming":{"throttle":true}}
-FAIL streaming-never-failed: the streaming group was recorded failed in 5 of 17 polls

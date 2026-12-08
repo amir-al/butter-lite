@@ -1,5 +1,0 @@
-
-> lint
-> eslint .
-
-isolated lint exit=0

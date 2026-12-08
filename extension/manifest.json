@@ -1,114 +1,35 @@
 {
   "manifest_version": 3,
-  "name": "__MSG_appName__",
-  "version": "0.1.0.23",
-  "version_name": "0.1.0-alpha.23",
-  "description": "__MSG_appDesc__",
-  "icons": {
-    "16": "icons/icon-16.png",
-    "32": "icons/icon-32.png",
-    "48": "icons/icon-48.png",
-    "128": "icons/icon-128.png"
+  "name": "Butter Lite (experimental)",
+  "version": "0.1.0",
+  "description": "Opt-in, targeted ChatGPT streaming rendering throttle. Local settings only.",
+  "minimum_chrome_version": "111",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html"
   },
   "content_scripts": [
     {
-      "matches": ["https://chatgpt.com/*"],
-      "css": ["stream/containment.css"],
-      "js": [
-        "shared/status.js",
-        "storage/layout-bridge.js",
-        "shared/settings.js",
-        "consent/card.js",
-        "seek/seek-meta.js",
-        "bookmarks/model.js",
-        "bookmarks/wash.js",
-        "bookmarks/client.js",
-        "bookmarks/session.js",
-        "rail/conversations.js",
-        "rail/wave.js",
-        "rail/grid.js",
-        "rail/model.js",
-        "shared/leave-gesture.js",
-        "rail/turns.js",
-        "rail/trip.js",
-        "rail/readiness.js",
-        "rail/jump.js",
-        "rail/pre-jump.js",
-        "rail/style.js",
-        "rail/card.js",
-        "rail/rail.js",
-        "page/reader.js",
-        "commands/keys.js",
-        "selection/pill.js",
-        "bookmarks/content.js",
-        "bookmarks/notice.js",
-        "stream/offscreen.js",
-        "branch/logic.js",
-        "branch/run.js",
-        "branch/page.js",
-        "branch/ui.js",
-        "branch/content.js",
-        "new-chat/logic.js",
-        "new-chat/content.js"
+      "matches": [
+        "https://chatgpt.com/*"
       ],
-      "run_at": "document_start"
+      "js": [
+        "throttle.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
     },
     {
-      "matches": ["https://chatgpt.com/*"],
-      "js": [
-        "shared/config-main.js",
-        "shared/leave-gesture-main.js",
-        "stream/throttle-main.js",
-        "history/conversation-main.js",
-        "page/reader-main.js",
-        "seek/core-main.js",
-        "seek/layout-check-main.js",
-        "seek/anchor-main.js",
-        "seek/layout-codec.js",
-        "seek/layout-persistence-main.js",
-        "seek/layout-lean-main.js",
-        "seek/layout-cache-main.js",
-        "seek/preview-texts-main.js",
-        "seek/landing-main.js",
-        "seek/seek-diagnostics-main.js",
-        "seek/preview-main.js",
-        "new-chat/go-main.js"
+      "matches": [
+        "https://chatgpt.com/*"
       ],
-      "world": "MAIN",
-      "run_at": "document_start"
+      "js": [
+        "settings.js"
+      ],
+      "run_at": "document_start",
+      "world": "ISOLATED"
     }
-  ],
-  "permissions": ["storage", "unlimitedStorage"],
-  "commands": {
-    "bookmark": {
-      "suggested_key": { "default": "Alt+Shift+M", "mac": "Alt+Shift+M" },
-      "description": "__MSG_bookmarkCommand__"
-    },
-    "branch": {
-      "suggested_key": { "default": "Alt+Shift+Q", "mac": "Alt+Shift+Q" },
-      "description": "__MSG_branchCommand__"
-    },
-    "new-chat": {
-      "suggested_key": { "default": "Alt+Shift+O", "mac": "Alt+Shift+O" },
-      "description": "__MSG_newChatCommand__"
-    }
-  },
-  "action": {
-    "default_popup": "popup/popup.html",
-    "default_icon": {
-      "16": "icons/icon-16.png",
-      "32": "icons/icon-32.png"
-    }
-  },
-  "background": {
-    "service_worker": "storage/layout-worker.js"
-  },
-  "web_accessible_resources": [
-    {
-      "resources": ["popup/fonts/nunito-latin.woff2"],
-      "matches": ["https://chatgpt.com/*"],
-      "use_dynamic_url": true
-    }
-  ],
-  "default_locale": "en"
+  ]
 }

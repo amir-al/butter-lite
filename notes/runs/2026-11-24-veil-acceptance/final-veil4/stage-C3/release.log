@@ -1,4 +1,0 @@
-{"lab": 2, "lab_released": true, "perf_released": true}
-{"lab": 1, "held": false, "owner": null}
-{"lab": 2, "held": true, "owner": "veil4-C2"}
-{"lab": "perf", "held": true, "owner": "veil4-C2"}

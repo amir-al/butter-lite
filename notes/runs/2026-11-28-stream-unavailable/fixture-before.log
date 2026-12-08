@@ -1,6 +1,0 @@
-REPORT build 0.1.0-alpha.23 at <origin/main>/extension
-FAIL thinking-not-a-fault: the row showed the fault in 17 of 36 samples over 4500 ms with no answer text; stored failures {"streaming":{"throttle":true}}
-REPORT smoother callbacks matched while writing: {"smootherFrames":15,"published":15}; row "Long answers stream without lag"
-FAIL writing-not-a-fault: __butterStats {"smootherFrames":15,"published":15}; the row showed the fault in 7 of 29 samples while writing and 0 of 8 after; stored failures {}
-PASS mismatch-is-a-fault
-REPORT gif before.gif: 78 frames over 9.6 s, 800x540, 0.15 MB

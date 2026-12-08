@@ -1,5 +1,0 @@
-restore lab 1: restarting browser (now {"pid":3024036,"extensions":[],"flags":[]}, cdp down, want {"extensions":["~/snap/chromium/common/butter-blank-head"],"flags":[]})
-chromium: stopped
-chromium: started (pid 3024570)
-restored {"lab":1,"restarted":true,"url":"<private-url>
-restore exit=3

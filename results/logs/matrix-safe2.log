@@ -1,4 +1,0 @@
-07:47:27 [safe-nocq-inner] replaying 189 chunks over 122s, 1 reps
-07:49:44 [safe-nocq-inner] rep 1: fps=50.9 p95=33.4 jank=3% busy=52.6% style=12.6% blocked=7.3s maxFreeze=521 keyP95=208.7 keyMax=827.3 wheelP95=83 LoAF[renderSL=16.6s forcedSL=2s script=1.8s] answer=21448c/420k/043dc8afaf8d remounts=2 butter={"smootherFrames":393,"published":392} nodes=90992 turns=4 chunks=189/189
-07:49:50 [safe-nocq-outer] replaying 189 chunks over 122s, 1 reps
-07:52:07 [safe-nocq-outer] rep 1: fps=43.1 p95=66.7 jank=6.5% busy=61.9% style=25.9% blocked=18.3s maxFreeze=617 keyP95=225.3 keyMax=952.9 wheelP95=149 LoAF[renderSL=29.6s forcedSL=7.5s script=2.6s] answer=21448c/420k/043dc8afaf8d remounts=2 butter={"smootherFrames":388,"published":387} nodes=90992 turns=4 chunks=189/189

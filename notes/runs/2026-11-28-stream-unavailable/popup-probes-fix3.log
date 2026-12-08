@@ -1,7 +1,0 @@
-PASS: real content script reports unexercised throttle/older as neutral.
-PASS: observed turns with a missing wrapper selector report fail.
-PASS: a turn in progress for over 2 seconds with no new answer text (a model that thinks first) reports throttle neutral.
-PASS: answer text that grows for over 2 seconds without a matching smoother reports fail.
-PASS: missing conversation data after 5 seconds reports rail fail; marked content reports cv ok.
-PASS: missing storage defaults on; master off overrides every fixture status.
-PASS: a real tab without a content-script receiver shows the away state.

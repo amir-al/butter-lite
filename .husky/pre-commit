@@ -1,3 +1,0 @@
-npx lint-staged
-npm run lint
-python3 scripts/check-version.py
