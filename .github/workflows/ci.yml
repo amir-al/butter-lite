@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   static-and-unit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -21,7 +21,7 @@ jobs:
       - run: node --test tests/*.test.mjs
       - run: for file in extension/*.js; do node --check "$file"; done
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     needs: static-and-unit
     steps:
@@ -42,7 +42,7 @@ jobs:
             smoke.json
             benchmark.json
   package:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     needs: [static-and-unit, browser]
     steps:
