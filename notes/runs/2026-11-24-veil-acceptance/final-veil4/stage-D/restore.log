@@ -1,4 +1,0 @@
-restore lab 2: restarting browser (now {"pid":1721027,"extensions":["~/snap/chromium/common/veil-accept/veil4/butter"],"flags":[]}, cdp up, want {"extensions":[],"flags":[]})
-chromium: stopped
-chromium: started (pid 1731072)
-restored {"lab":2,"restarted":true,"url":"<home-url>","composer":"","pages":["<home-url>"],"browser":{"pid":1731072,"extensions":[],"flags":[]},"at":"2026-11-26T23:39:02.155Z","ok":true}

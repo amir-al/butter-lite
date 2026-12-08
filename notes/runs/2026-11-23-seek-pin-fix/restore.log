@@ -1,4 +1,0 @@
-restore lab 2: restarting browser (now {"pid":2753920,"extensions":["~/snap/chromium/common/seekpin-1123-fix/butter"],"flags":[]}, cdp up, want {"extensions":[],"flags":[]})
-chromium: stopped
-chromium: started (pid 2754435)
-restored {"lab":2,"restarted":true,"url":"<url>","composer":"","pages":["<url>"],"browser":{"pid":2754435,"extensions":[],"flags":[]},"at":"2026-11-24T01:31:53.361Z","ok":true}

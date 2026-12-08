@@ -1,3 +1,0 @@
-restored {"lab":1,"restarted":false,"url":"<private-url>","composer":"<redacted>","pages":["<private-url>"],"browser":{"pid":3045096,"extensions":["~/snap/chromium/common/butter-blank-head"],"flags":[]},"at":"2026-11-30T01:21:28.078Z","ok":false}
-restore recheck exit=3
-REPORT restore verification {"defaultExtensions":true,"pages":1,"homeMatches":false,"redirectedOutsideChat":true,"composerEmpty":true}

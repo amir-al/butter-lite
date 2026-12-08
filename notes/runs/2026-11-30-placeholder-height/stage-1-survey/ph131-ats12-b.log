@@ -1,7 +1,0 @@
-REPORT ats12: turns listed 12 collected 12; answer roots 12 (hidden 0, turns with none 0)
-REPORT ats12: blocks 746, wide blocks 8; katex 215 pre 0 table 8
-REPORT ats12: block height mean 38.8 median 26.0 p10 26.0 p90 56.5
-REPORT ats12: most common heights 26px 49.2%, 56.22px 16.9%, 28px 7.1%, 26.22px 5.6%, 1px 3.6%
-REPORT ats12: root width min 768.0 median 768.0 max 768.0
-PASS collected ats12
-REPORT wrote ~/.local/share/chatgpt-lab/captures/block-heights/ph131-ats12-b.json

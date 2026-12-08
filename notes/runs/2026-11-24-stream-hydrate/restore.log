@@ -1,5 +1,0 @@
-restore lab 2: restarting browser (now {"pid":3355056,"extensions":["~/snap/chromium/common/stream-proto-1124/p1/butter"],"flags":[]}, cdp up, want {"extensions":[],"flags":[]})
-chromium: stopped
-chromium: started (pid 3360134)
-restored {"lab":2,"restarted":true,"url":"<url>","composer":"","pages":["<url>"],"browser":{"pid":3360134,"extensions":[],"flags":[]},"at":"2026-11-24T06:12:51.280Z","ok":true}
-restore exit=0

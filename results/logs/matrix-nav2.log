@@ -1,3 +1,0 @@
-02:31:33 [nav-v002b] replaying 189 chunks over 122s, 2 reps
-02:33:51 [nav-v002b] rep 1: fps=54.4 p95=33.2 jank=1.3% busy=35% style=10.8% blocked=3.7s maxFreeze=615 keyP95=144.9 keyMax=505.3 wheelP95=65 LoAF[renderSL=9.2s forcedSL=1.3s script=1.6s] answer=21448c/420k/043dc8afaf8d remounts=2 blockAdds=1173 seenMarks=1060 butter={"smootherFrames":396,"published":395} nodes=72137 turns=4 chunks=189/189
-02:36:09 [nav-v002b] rep 2: fps=54.1 p95=33.2 jank=1.5% busy=36% style=10.6% blocked=4.0s maxFreeze=580 keyP95=146.8 keyMax=399.6 wheelP95=59 LoAF[renderSL=9.5s forcedSL=1.1s script=1.7s] answer=21448c/420k/043dc8afaf8d remounts=2 blockAdds=1176 seenMarks=1062 butter={"smootherFrames":397,"published":396} nodes=72137 turns=4 chunks=189/189

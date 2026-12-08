@@ -1,6 +1,0 @@
-REPORT build 0.1.0-alpha.23 at <worktree>/extension
-PASS thinking-not-a-fault
-REPORT smoother callbacks matched while writing: {"smootherFrames":15,"published":15}; row "Long answers stream without lag"
-PASS writing-not-a-fault
-PASS mismatch-is-a-fault
-REPORT gif after.gif: 77 frames over 9.5 s, 800x540, 0.12 MB

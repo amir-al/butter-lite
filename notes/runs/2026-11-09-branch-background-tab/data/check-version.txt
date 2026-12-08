@@ -1,1 +1,0 @@
-OK: 0.1.0-alpha.18 / 0.1.0.18; manifest, READMEs, and changelog agree.

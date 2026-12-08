@@ -1,5 +1,0 @@
-REPORT build 0.1.0-alpha.23
-REPORT t=0.0 states container=ok cv=ok throttle=idle failures={"throttle":true} facts={"scroller":true,"turns":3,"wrappers":1,"containerType":"normal","seenTurns":3,"busy":false,"busyBlocks":0,"stats":{"smootherFrames":0,"published":0},"hidden":"visible"}
-REPORT stored failures at the end {"streaming":{"throttle":true}}
-FAIL streaming-never-failed: the streaming group was recorded failed in 7 of 7 polls
-REPORT popup rows: [["Smoother streaming",true,"Unavailable for now. ChatGPT may have changed its page; Butter resumes on its own."],["Question rail",false,"Click a question on the right to jump"],["Ask in branch",false,"Select text, ask about it in a new branch"],["Bookmarks",false,"Select text, mark the spot to jump back"]]

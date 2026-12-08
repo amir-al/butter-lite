@@ -1,4 +1,0 @@
-REPORT fixture math12 unavailable: redirected outside a chat
-REPORT fixture math9 unavailable: redirected outside a chat
-HARNESS ERROR: no requested fixture opened with visible turns
-native harness exit=2

@@ -1,8 +1,0 @@
-restore lab 1: restarting browser (now {"pid":3040552,"extensions":[],"flags":[]}, cdp up, want {"extensions":["~/snap/chromium/common/butter-blank-head"],"flags":[]})
-chromium: stopped
-chromium: started (pid 3045096)
-restored {"lab":1,"restarted":true,"url":"<private-url>","composer":"<redacted>","pages":["<private-url>"],"browser":{"pid":3045096,"extensions":["~/snap/chromium/common/butter-blank-head"],"flags":[]},"at":"2026-11-30T01:20:24.910Z","ok":false}
-restore exit=3
-{"lab": 1, "lab_released": true, "perf_released": true}
-release exit=0
-native harness exit=1
