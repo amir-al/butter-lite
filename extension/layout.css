@@ -1,0 +1,8 @@
+/* Adapted from SimianW/butter main at 1ca72166927eb011f9dee60102268d3578e67707.
+   Opt-in: bypass only the known conversation inline-size wrapper.
+   No offscreen hiding, global observers, opacity veils or scroll-anchor overrides. */
+@media screen {
+  html[data-butter-lite-layout="on"] div.\[container-type\:inline-size\].min-h-full {
+    container-type: normal !important;
+  }
+}
