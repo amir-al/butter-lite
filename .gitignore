@@ -1,5 +1,7 @@
 dist/
+.cft/
 __pycache__/
 *.pyc
 smoke.json
 benchmark.json
+browser-version.json

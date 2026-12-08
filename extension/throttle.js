@@ -1,67 +1,106 @@
-// Adapted from SimianW/butter v0.1.0-alpha.23, extension/stream/throttle-main.js.
-// Copyright (c) 2026 SimianW; MIT, see LICENSE.
+// Adapted from SimianW/butter v0.1.0-alpha.23 (MIT; see LICENSE).
+// The only callback we delay is the exact known streaming smoother signature.
 (() => {
   'use strict';
   const mark = Symbol.for('butter-lite.installed');
   if (window[mark]) return;
   window[mark] = true;
+
   const raf = window.requestAnimationFrame.bind(window);
   const caf = window.cancelAnimationFrame.bind(window);
-  const fnToString = Function.prototype.toString;
+  const fnSource = Function.prototype.toString;
   const signature = /^\(\)\s*=>\s*\{\s*this\.frame\s*=\s*void 0\s*,\s*this\.publish\(\)\s*;?\s*\}$/;
-  const matches = cb => {
-    try { return typeof cb === 'function' && cb.length === 0 && signature.test(fnToString.call(cb)); }
-    catch { return false; }
-  };
-  const interval = () => {
-    const value = Number(document.documentElement?.getAttribute('data-butter-lite-ms'));
-    return [100, 250, 500, 1000].includes(value) ? value : 0;
-  };
-  const pending = new Map();
+  const known = new WeakMap();
+  const valid = value => [100, 250, 500, 1000].includes(value) ? value : 0;
+  let mode = valid(Number(document.documentElement?.getAttribute('data-butter-lite-ms')));
   let lastRun = -Infinity;
-  let matched = 0;
-  let published = 0;
-  let path = location.pathname;
-  const reset = () => {
-    if (path !== location.pathname) { path = location.pathname; matched = 0; published = 0; lastRun = -Infinity; }
-  };
+  let matched = 0, published = 0, bypassed = 0, maxDelayMs = 0;
+  const pending = new Map();
+  const MAX_PENDING = 16;
+
+  function matches(cb) {
+    if (typeof cb !== 'function' || cb.length !== 0) return false;
+    if (known.has(cb)) return known.get(cb);
+    let result = false;
+    try { result = signature.test(fnSource.call(cb)); } catch {}
+    known.set(cb, result);
+    return result;
+  }
+
+  function cancelEntry(entry) {
+    if (entry.timer !== null) clearTimeout(entry.timer);
+    if (entry.realId !== null) caf(entry.realId);
+    entry.timer = null;
+    entry.realId = null;
+  }
+
+  function update() {
+    const next = valid(Number(document.documentElement?.getAttribute('data-butter-lite-ms')));
+    if (next === mode) return;
+    mode = next;
+    lastRun = -Infinity;
+    // Release deferred frames promptly when the user changes mode.
+    for (const entry of pending.values()) {
+      if (entry.timer !== null) {
+        clearTimeout(entry.timer);
+        entry.timer = null;
+        entry.realId = raf(entry.attempt);
+      }
+    }
+  }
+  document.addEventListener('butter-lite-settings', update);
+
   const hook = function requestAnimationFrame(cb) {
-    if (!interval() || !matches(cb)) return raf(cb);
-    reset(); matched++;
-    const entry = { timer: null, realId: null };
+    // Native mode does no DOM reads, regex matching or bookkeeping per frame.
+    if (!mode || !matches(cb)) return raf(cb);
+    matched++;
+    if (pending.size >= MAX_PENDING) { bypassed++; return raf(cb); }
+    const start = performance.now();
+    const entry = {timer:null, realId:null, attempt:null};
     let handle;
-    const attempt = timestamp => {
+    entry.attempt = timestamp => {
       if (!pending.has(handle)) return;
-      reset();
-      const wait = lastRun + interval() - performance.now();
-      if (interval() && wait > 0) {
+      entry.realId = null;
+      const now = performance.now();
+      // Backpressure guard: under concurrent streams, prefer progress over starvation.
+      const deadline = start + Math.min(1000, 2 * mode);
+      const wait = Math.min(lastRun + mode, deadline) - now;
+      if (mode && wait > 0) {
         entry.timer = setTimeout(() => {
           entry.timer = null;
-          if (pending.has(handle)) entry.realId = raf(attempt);
+          if (pending.has(handle)) entry.realId = raf(entry.attempt);
         }, wait);
         return;
       }
       pending.delete(handle);
-      lastRun = performance.now(); published++;
+      lastRun = now;
+      published++;
+      maxDelayMs = Math.max(maxDelayMs, Math.round(now - start));
       cb(timestamp);
     };
-    handle = raf(attempt);
+    handle = raf(entry.attempt);
     pending.set(handle, entry);
     return handle;
   };
+
   window.requestAnimationFrame = hook;
   window.cancelAnimationFrame = function cancelAnimationFrame(id) {
-    const entry = pending.get(id);
-    if (!entry) return caf(id);
-    pending.delete(id); caf(id);
-    if (entry.timer !== null) clearTimeout(entry.timer);
-    if (entry.realId !== null) caf(entry.realId);
+    if (!arguments.length) return caf();
+    const key = (+id) >>> 0;
+    const entry = pending.get(key);
+    if (!entry) return caf(key);
+    pending.delete(key);
+    caf(key);
+    cancelEntry(entry);
   };
-  // Numeric diagnostics only. No account, conversation or message data.
+
+  // Page-local, cumulative numeric diagnostics, never persisted.
   document.addEventListener('butter-lite-status-request', () => {
-    reset();
     document.dispatchEvent(new CustomEvent('butter-lite-status-response', {
-      detail: JSON.stringify({ interval: interval(), installed: window.requestAnimationFrame === hook, matched, published, pending: pending.size })
+      detail: JSON.stringify({
+        interval: mode, installed: window.requestAnimationFrame === hook,
+        matched, published, pending: pending.size, bypassed, maxDelayMs
+      })
     }));
   });
 })();

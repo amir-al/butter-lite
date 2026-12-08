@@ -1,14 +1,18 @@
 {
   "manifest_version": 3,
-  "name": "Butter Lite (experimental)",
-  "version": "0.1.0",
-  "description": "Opt-in, targeted ChatGPT streaming rendering throttle. Local settings only.",
+  "name": "Butter Lite",
+  "version": "0.2.0",
+  "description": "Lightweight, opt-in ChatGPT rendering optimizer. Local preferences only.",
   "minimum_chrome_version": "111",
   "permissions": [
     "storage"
   ],
   "action": {
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+    "default_title": "Butter Lite"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; style-src 'self'; base-uri 'none'"
   },
   "content_scripts": [
     {
@@ -27,6 +31,9 @@
       ],
       "js": [
         "settings.js"
+      ],
+      "css": [
+        "layout.css"
       ],
       "run_at": "document_start",
       "world": "ISOLATED"

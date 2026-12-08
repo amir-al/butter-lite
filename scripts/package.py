@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib, json, zipfile
 root=Path(__file__).resolve().parents[1]
 version=json.loads((root/'extension/manifest.json').read_text())['version']
-files=['manifest.json','popup.html','popup.js','settings.js','throttle.js']
+files=['layout.css','manifest.json','popup.css','popup.html','popup.js','settings.js','throttle.js']
 assert sorted(p.name for p in (root/'extension').iterdir())==sorted(files)
 out=root/'dist'; out.mkdir(exist_ok=True)
 archive=out/f'butter-lite-{version}.zip'
